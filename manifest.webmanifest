@@ -1,34 +1,23 @@
 {
-  "name": "Life",
-  "short_name": "Life",
-  "id": "./",
+  "name": "Конспект · ПМ 01, 03 и 04",
+  "short_name": "Конспект",
   "lang": "ru",
-  "dir": "ltr",
-  "description": "Личное приложение: заметки, планы, деньги, машина, объекты.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#F1F2F4",
-  "theme_color": "#F1F2F4",
+  "background_color": "#f6f7f5",
+  "theme_color": "#06634f",
   "icons": [
     {
-      "src": "icons/icon-192.png",
-      "sizes": "192x192",
+      "src": "icon-192.png",
       "type": "image/png",
-      "purpose": "any"
+      "sizes": "192x192"
     },
     {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
+      "src": "icon-512.png",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "sizes": "512x512"
     }
   ]
 }

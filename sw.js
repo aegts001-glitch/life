@@ -1,28 +1,32 @@
-const CACHE='life-4.1.0';
-const SHELL=['./','index.html','life-next.css?v=4.1.0','life-model.js?v=4.0.0','life-next.js?v=4.1.0','life-core.js?v=3.0.0','legacy.html','appearance.css?v=3.0.0','workspace.css?v=3.0.0','polish.css?v=3.0.0','motion.css?v=3.0.0','app.js?v=3.0.0','manifest.webmanifest','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png','icons/logo.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^life-\d/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{
- const req=e.request,base=new URL(self.registration.scope),url=new URL(req.url);
- if(req.method!=='GET'||url.origin!==base.origin||!url.pathname.startsWith(base.pathname))return;
- if(req.mode==='navigate'){
-  const rel=url.pathname.slice(base.pathname.length);
-  if(!['','index.html','legacy.html'].includes(rel))return;
-  const key=rel==='legacy.html'?'legacy.html':'index.html';
-  e.respondWith((async()=>{
-   const cache=await caches.open(CACHE);
-   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),3500);
-   try{const r=await fetch(req,{signal:abort.signal});if(!r.ok)throw Error('offline');await cache.put(key,r.clone());return r;}
-   catch{ return await cache.match(key) || Response.error();}
-   finally{clearTimeout(timer);}
-  })());return;
- }
- e.respondWith(caches.open(CACHE).then(async cache=>(await cache.match(req))||fetch(req)));
+'use strict';
+const base = new URL(self.registration.scope);
+const prefix = 'study:' + base.pathname + ':';
+const cacheName = prefix + 'ac0e4228eccdf7';
+const assets = new Set(["index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"]);
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll([...assets].map(name => new Request(new URL(name, base), {cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('notificationclick',e=>{
- e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async cs=>{
-  const dest=new URL('./#reminders',self.registration.scope).href;
-  const client=cs.find(c=>c.url.startsWith(self.registration.scope));
-  if(client){await client.navigate(dest);return client.focus();}return self.clients.openWindow(dest);
- }));
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const old = (await caches.keys()).filter(name => name.startsWith(prefix) && name !== cacheName);
+    await Promise.all(old.map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return;
+  const name = url.pathname.slice(base.pathname.length) || 'index.html';
+  if (!assets.has(name)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    const cached = await cache.match(new URL(name, base));
+    return cached || fetch(request);
+  })());
 });
