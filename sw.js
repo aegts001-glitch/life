@@ -1,8 +1,8 @@
 'use strict';
 const base = new URL(self.registration.scope);
 const prefix = 'study:' + base.pathname + ':';
-const cacheName = prefix + '16298ff160140c';
-const assets = new Set(["index.html", "2.pdf", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"]);
+const cacheName = prefix + '3fe3c2911cbadd';
+const assets = new Set(["index.html", "2.pdf", "23.pdf", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"]);
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
@@ -25,7 +25,7 @@ self.addEventListener('fetch', event => {
   const name = url.pathname.slice(base.pathname.length) || 'index.html';
   if (!assets.has(name)) return;
   // Safari's PDF viewer may request disjoint byte ranges from GitHub Pages.
-  if (name === '2.pdf' && request.headers.has('range')) return;
+  if (name.endsWith('.pdf') && request.headers.has('range')) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(new URL(name, base));
