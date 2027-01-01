@@ -1,23 +1,17 @@
 {
-  "name": "Конспект · ПМ 01, 03 и 04",
-  "short_name": "Конспект",
+  "name": "Песочный рейс",
+  "short_name": "Песочный рейс",
   "lang": "ru",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./play.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f7f5",
-  "theme_color": "#06634f",
+  "orientation": "portrait",
+  "background_color": "#75dafe",
+  "theme_color": "#75dafe",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "icon-512.png",
-      "type": "image/png",
-      "sizes": "512x512"
-    }
+    {"src": "icon-180.png", "type": "image/png", "sizes": "180x180"},
+    {"src": "icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "icon-512.png", "type": "image/png", "sizes": "512x512"}
   ]
 }
